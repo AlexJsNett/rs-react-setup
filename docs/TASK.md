@@ -1,13 +1,8 @@
 # Task 1 — Functional Components, State & Testing (AI era)
 
 > Part of the revised React core. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 > This task is **independent** — build it from scratch; it does not depend on any other task.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below (theory modules, program doc) resolve in the **course
-> repository**, not from inside this starter. A future iteration will replace them with direct GitHub
-> links to the canonical, finalized task.
 
 ## 🧠 What you'll build
 
@@ -30,17 +25,17 @@ API, or a tiny local mock. **Do not build a backend** — the focus is React.
 
 ## 📖 Required theory
 
-- [Vite + React + TypeScript setup](../react-setup-env/README.md)
-- [Hooks](../hooks/README.md) — `useState`, `useReducer`, `useEffect`, custom hooks
-- [Error Boundaries](../error-boundary/README.md)
-- [Testing](../testing/README.md)
+- [Vite + React + TypeScript setup](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/react-setup-env)
+- [Hooks](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/hooks) — `useState`, `useReducer`, `useEffect`, custom hooks
+- [Error Boundaries](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/error-boundary)
+- [Testing](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/testing)
 
 ## 🤖 Working with AI (required)
 
 You are expected to complete this task **with an AI assistant** (Claude, Codex, GitHub Copilot, …). The
-assistant's job is to **coach you, not to write the app for you**. The full per-task harness
-(`AGENTS.md` + `CHANGELOG.md`) ships in a later iteration; until then, follow these rules manually and keep a
-`CHANGELOG.md` yourself.
+assistant's job is to **coach you, not to write the app for you**. This starter ships the coaching
+harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision in
+`docs/` — the assistant follows those rules and keeps the decision log with you.
 
 - **You own the code.** You must be able to explain and defend every line.
 - **Decisions are yours.** At each **decision point** below, have the AI lay out the options with
@@ -127,7 +122,9 @@ interface SavedLocation {
 
 ## Technical Requirements
 
-1. Fresh repository; first commit contains only `README.md`; work on a dedicated branch.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `functional-components_{your-github-account}` created from `functional-components`, and open a pull
+   request into `functional-components` — never into `main`.
 2. Stack: **Vite + React + TypeScript + Oxlint + Oxfmt + Husky + Vitest + RTL** (+ MSW optional).
 3. Decompose the UI into components (e.g., `SearchBar`, `WeatherCard`, `SavedLocations`, `ErrorBoundary`).
 4. Keep a `CHANGELOG.md` as described in "Working with AI".

@@ -16,5 +16,14 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off"
   },
-  "ignorePatterns": ["dist", "coverage", "node_modules", "scripts"]
+  "ignorePatterns": [
+    "dist",
+    "coverage",
+    "node_modules",
+    "scripts",
+    ".agents",
+    ".claude",
+    ".codex",
+    ".cursor"
+  ]
 }
