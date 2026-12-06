@@ -2,7 +2,7 @@
 
 > Part of the revised React core. See the program rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch; it does not depend on any other task.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`functional-components`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
 
@@ -122,12 +122,11 @@ interface SavedLocation {
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `functional-components_{your-github-account}` created from `functional-components`, and open a pull
-   request into `functional-components` — never into `main`.
+1. Work on a branch named `functional-components_{your-github-account}` created from the `functional-components` branch of your `rs-react-setup` repository; open your Pull Request into `functional-components` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Stack: **Vite + React + TypeScript + Oxlint + Oxfmt + Husky + Vitest + RTL** (+ MSW optional).
 3. Decompose the UI into components (e.g., `SearchBar`, `WeatherCard`, `SavedLocations`, `ErrorBoundary`).
 4. Keep a `CHANGELOG.md` as described in "Working with AI".
+5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
 
 ## Penalties
 
@@ -137,6 +136,7 @@ interface SavedLocation {
 - Component libraries (MUI/AntD): **-100**.
 - Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all metrics <50%: **-50**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
