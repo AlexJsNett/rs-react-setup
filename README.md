@@ -38,6 +38,10 @@ A pre-configured starter for **Task 1** of the RS School React course (AI era). 
 - **Node.js 24** (LTS) — the version CI uses. `.nvmrc` pins it, so `nvm use` / `fnm use` picks it up.
 - **pnpm** — install it once with `corepack enable` or from <https://pnpm.io/installation>. Other package
   managers are blocked (`only-allow pnpm`).
+- **LF line endings** — `.gitattributes` makes Git check files out with LF on every OS, which the
+  formatter expects. If your files were checked out before it was added (e.g. on Windows, where
+  `pnpm format` then flags every file), commit your work and re-checkout once:
+  `git rm --cached -r -q . && git reset --hard`.
 
 ## Quick start
 
