@@ -1,20 +1,63 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTrigger } from './components/ErrorTrigger';
+import { SavedLocations } from './components/SavedLocations';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { makeLocationId } from './state/savedLocationsReducer';
+import type { SearchRequest } from './hooks/useWeatherSearch';
+import type { Units } from './types';
+import './App.css';
+
 export function App() {
+  const [city, setCity] = useState('');
+  const [units, setUnits] = useState<Units>('metric');
+  const [request, setRequest] = useState<SearchRequest | null>(null);
+  const search = useWeatherSearch(request);
+  const [locations, dispatch] = useSavedLocations();
+
+  const handleSubmit = () => {
+    const trimmed = city.trim();
+    if (trimmed) {
+      setRequest((previous) => ({ city: trimmed, units, id: (previous?.id ?? 0) + 1 }));
+    }
+  };
+
+  const { result } = search;
+  const isSaved =
+    result !== undefined &&
+    locations.some((item) => item.id === makeLocationId(result.latitude, result.longitude));
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className="app">
+      <h1>Weather Dashboard</h1>
+      <ErrorBoundary>
+        <SearchBar
+          city={city}
+          units={units}
+          disabled={search.status === 'loading'}
+          onCityChange={setCity}
+          onUnitsChange={setUnits}
+          onSubmit={handleSubmit}
+        />
+        <section aria-label="Search results" aria-live="polite">
+          {search.status === 'loading' && <output>Loading…</output>}
+          {search.status === 'error' && <p role="alert">{search.error}</p>}
+          {search.status === 'success' && result && (
+            <WeatherCard
+              result={result}
+              isSaved={isSaved}
+              onSave={() => {
+                dispatch({ type: 'add', result });
+              }}
+            />
+          )}
+        </section>
+        <SavedLocations locations={locations} dispatch={dispatch} />
+        <ErrorTrigger />
+      </ErrorBoundary>
     </main>
   );
 }
