@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [functional-components, main]
+    branches: [functional-components, 'functional-components_*', main]
   workflow_dispatch:
 
 permissions:
