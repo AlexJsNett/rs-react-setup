@@ -18,6 +18,8 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative base so the build works on GitHub Pages (project sites), Netlify and Vercel.
+  base: './',
   plugins: [react()],
   test: {
     globals: true,
