@@ -44,3 +44,5 @@ reducer(prev, action))`), not `useReducer`.
 
 `AbortController` cleanup in `useEffect`; why the reducer must be pure; why error boundaries are class
 components; how `useLocalStorage` validates stored data.
+
+> **2026-12-09 — Note:** student asked the assistant to do everything (implementation, decision log, repo, PR). Implementation was already done in one pass before coaching resumed; a further lint-refactor was started, found half-applied, and reverted. Coaching continues from here: remaining work (lint warnings, decision log entries) is the student's to decide.
