@@ -4,6 +4,7 @@ import { ErrorTrigger } from './components/ErrorTrigger';
 import { SavedLocations } from './components/SavedLocations';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
+import type { GeoPlace } from './api/weather';
 import { useSavedLocations } from './hooks/useSavedLocations';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { makeLocationId } from './state/savedLocationsReducer';
@@ -25,6 +26,15 @@ export function App() {
     }
   };
 
+  const handlePickPlace = (place: GeoPlace) => {
+    setRequest((previous) => ({
+      city: place.name,
+      units,
+      id: (previous?.id ?? 0) + 1,
+      place,
+    }));
+  };
+
   const { result } = search;
   const isSaved =
     result !== undefined &&
@@ -41,6 +51,7 @@ export function App() {
           onCityChange={setCity}
           onUnitsChange={setUnits}
           onSubmit={handleSubmit}
+          onPickPlace={handlePickPlace}
         />
         <section aria-label="Search results" aria-live="polite">
           {search.status === 'loading' && <output>Loading…</output>}

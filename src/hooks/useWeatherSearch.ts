@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchCurrentWeather, geocodeCity, isAbort, toUserMessage } from '../api/weather';
+import type { GeoPlace } from '../api/weather';
 import type { SearchResult, Status, Units } from '../types';
 
 export interface SearchRequest {
@@ -7,6 +8,8 @@ export interface SearchRequest {
   units: Units;
   /** Changes on every submit so searching the same city twice refetches. */
   id: number;
+  /** A place picked from the suggestions: its coordinates are used and geocoding is skipped. */
+  place?: GeoPlace;
 }
 
 export interface SearchState {
@@ -32,7 +35,7 @@ export function useWeatherSearch(request: SearchRequest | null): SearchState {
 
     (async () => {
       try {
-        const place = await geocodeCity(request.city, controller.signal);
+        const place = request.place ?? (await geocodeCity(request.city, controller.signal));
         const weather = await fetchCurrentWeather(
           place.latitude,
           place.longitude,

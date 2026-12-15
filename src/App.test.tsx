@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import { STORAGE_KEY } from './hooks/useSavedLocations';
@@ -49,6 +49,20 @@ describe('App', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('20°C')).toBeInTheDocument();
     expect(screen.queryByText('Loading…')).not.toBeInTheDocument();
+  });
+
+  it('picking a suggestion shows that place weather without geocoding again', async () => {
+    mockHappyPath();
+    render(<App />);
+    const user = userEvent.setup();
+    await user.type(screen.getByRole('textbox'), 'Par');
+    fireEvent.mouseDown(await screen.findByRole('option', { name: 'Paris, France' }));
+    expect(
+      await screen.findByRole('article', { name: /weather in paris, france/iu }),
+    ).toBeInTheDocument();
+    const urls = fetchMock.mock.calls.map(([input]) => String(input));
+    expect(urls.filter((url) => url.includes('forecast'))).toHaveLength(1);
+    expect(urls.filter((url) => url.includes('count=1'))).toHaveLength(0);
   });
 
   it('uses the selected units', async () => {

@@ -74,6 +74,18 @@ export async function geocodeCity(city: string, signal: AbortSignal): Promise<Ge
   };
 }
 
+/** Returns up to 5 places whose names match `query` (used for autocomplete suggestions). */
+export async function searchCities(query: string, signal: AbortSignal): Promise<GeoPlace[]> {
+  const params = new URLSearchParams({ name: query, count: '5', language: 'en', format: 'json' });
+  const data = await getJson<GeocodingResponse>(`${GEOCODING_URL}?${params.toString()}`, signal);
+  return (data.results ?? []).map(({ name, country, latitude, longitude }) => ({
+    name,
+    country,
+    latitude,
+    longitude,
+  }));
+}
+
 /** Fetches current weather (temperature is always returned in °C; units are applied for display). */
 export async function fetchCurrentWeather(
   latitude: number,

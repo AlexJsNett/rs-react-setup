@@ -34,8 +34,45 @@ body {
   margin-bottom: 16px;
 }
 
-.search-bar input {
+.search-field {
+  position: relative;
   flex: 1 1 200px;
+}
+
+.search-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.suggestions,
+.suggestions-note {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 4px 0 0;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  list-style: none;
+}
+
+.suggestions-note {
+  padding: 8px 12px;
+  color: #6b7280;
+}
+
+.suggestions li {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background: #eff6ff;
 }
 
 input,
