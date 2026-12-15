@@ -114,3 +114,10 @@ components; how `useLocalStorage` validates stored data.
 - **Slices:** 1) hook + list in the input, loading/error/empty text, mouse pick; 2) keyboard (ArrowDown/Up, Enter, Escape) and the C-a check on submit; 3) `aria-controls`, `aria-activedescendant`, `aria-expanded`.
 - **Did (slice 1):** `SearchBar` calls `useCitySuggestions` and shows loading / error / empty text or `SuggestionsList`; the list closes on pick and on blur. A pick calls `onPickPlace`; `App` starts a search with `request.place`, so `useWeatherSearch` skips geocoding (B-b). Written by the assistant in small steps, tests added.
 - **TODO:** the typed-search check (C-a) is NOT done yet — until slice 2 a typed city still uses the first geocoding result.
+
+## 2026-12-15 — Clear the input after adding a city
+
+- **Options considered:** when to clear — A) after picking a suggestion, B) after pressing Search, C) after Save on the weather card, D) A and B together. Criteria: what the field shows while the weather card is visible, what happens when a request fails, units change with an empty field (Search is disabled when empty), testing.
+- **Decision & justification:** student chose **D (A + B)**. Declined by student — chose D but gave no reason. Justification still owed.
+- **Did:** `SearchBar.handlePick` clears the input (`onCityChange('')`); `App.handleSubmit` clears it after starting the search. Tests updated/added. Small change written by the assistant.
+- **TODO:** student gives a reason for D; student checks the units-change case (empty field means Search is disabled).
