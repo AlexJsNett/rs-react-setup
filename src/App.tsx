@@ -23,6 +23,7 @@ export function App() {
     const trimmed = city.trim();
     if (trimmed) {
       setRequest((previous) => ({ city: trimmed, units, id: (previous?.id ?? 0) + 1 }));
+      setCity('');
     }
   };
 

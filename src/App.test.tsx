@@ -49,6 +49,7 @@ describe('App', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('20°C')).toBeInTheDocument();
     expect(screen.queryByText('Loading…')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveValue('');
   });
 
   it('picking a suggestion shows that place weather without geocoding again', async () => {
@@ -60,6 +61,7 @@ describe('App', () => {
     expect(
       await screen.findByRole('article', { name: /weather in paris, france/iu }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveValue('');
     const urls = fetchMock.mock.calls.map(([input]) => String(input));
     expect(urls.filter((url) => url.includes('forecast'))).toHaveLength(1);
     expect(urls.filter((url) => url.includes('count=1'))).toHaveLength(0);

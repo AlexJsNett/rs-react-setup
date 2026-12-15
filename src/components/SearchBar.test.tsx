@@ -118,14 +118,14 @@ describe('SearchBar suggestions', () => {
     expect(await screen.findByText('Network error.')).toBeInTheDocument();
   });
 
-  it('picking a suggestion reports the place, fills the input and closes the list', async () => {
+  it('picking a suggestion reports the place, clears the input and closes the list', async () => {
     vi.spyOn(api, 'searchCities').mockResolvedValue([paris]);
     const onPickPlace = vi.fn();
     render(<Harness onPickPlace={onPickPlace} />);
     await userEvent.setup().type(screen.getByRole('textbox'), 'Par');
     fireEvent.mouseDown(await screen.findByRole('option', { name: 'Paris, France' }));
     expect(onPickPlace).toHaveBeenCalledWith(paris);
-    expect(screen.getByRole('textbox')).toHaveValue('Paris');
+    expect(screen.getByRole('textbox')).toHaveValue('');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 

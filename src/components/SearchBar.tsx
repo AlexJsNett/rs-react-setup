@@ -55,7 +55,7 @@ export function SearchBar({
   };
 
   const handlePick = (place: GeoPlace) => {
-    onCityChange(place.name);
+    onCityChange('');
     setIsOpen(false);
     onPickPlace(place);
   };
