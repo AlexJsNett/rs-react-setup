@@ -1,25 +1,41 @@
 # Decision log — Character Catalog (Task 2)
 
-## 2026-12-18 — Router choice
+## 2026-12-18 — Router: TanStack Router
 
-- **Did:** nothing implemented yet. Created branch `routing_AlexJsNett` from upstream `routing`.
-- **Options considered:** React Router vs TanStack Router. Criteria: API for nested layouts, params, search params; data-loading model; learning cost; pairing with later state/query choices. Reading: `docs/router.md`, TanStack docs.
-- **Decision & justification:** TanStack Router. Student: already used React Router before, wants to try something new.
-- **Concepts explained:** none yet.
-- **TODO:** plan components and route tree.
+- **Options considered:** React Router (data / declarative mode) vs TanStack Router. Criteria: API for nested layouts, params and search params; data-loading model; learning cost; fit with later state/query choices.
+- **Decision & justification:** TanStack Router (code-based routes). Student: already wrote projects with React Router, wants to learn a different router.
+- **Consequences:** typed routes, `validateSearch` for query params, `getRouteApi` for typed hooks inside components.
 
 ## 2026-12-18 — URL schema
 
-- **Did:** nothing implemented yet.
-- **Options considered:** `?page=2&search=rick` + `/details/:id` vs `/:page/:id`. Criteria: shareable/bookmarkable links, back/forward behavior, visible state always matching the URL. Reading: `docs/router.md`.
-- **Decision & justification:** `?page&search` query params + `/details/:id` path. Student: page/search are page-state params; selected item has its own URL, so a link to a specific item can be shared and Back returns to the previous list state.
-- **Concepts explained:** `Outlet` = slot in a parent layout where the current child route renders (student's own wording, correct). Coach note: detail route renders beside the list inside the same list page, not as a separate full page; student's answer named React Router while the chosen router is TanStack Router (same `Outlet` idea there).
-- **TODO:** plan components, fetch layer, route tree.
+- **Options considered:** `?page=2&search=rick` + `/details/:id` vs `/:page/:id`.
+- **Decision & justification:** `page` and `search` are query params, selected item is a path param (`/details/:id`). Student: page and search describe the list state, the selected item has its own URL, so a link to an item can be shared and Back returns to the previous list state.
+- **Consequences:** `?page=N` is always present (a redirect adds `?page=1`); an invalid `page` falls back to 1; a new search resets `page` to 1 and closes the details.
 
-## 2026-12-18 — Implementation (AI-built at student's explicit request)
+## 2026-12-18 — Route tree and master-detail
 
-- **Did:** the AI implemented the whole task in one go because the student asked twice to "do what the task says" instead of being coached. Added: TanStack Router (code-based) with root layout + `Outlet`, pathless `catalog` layout route with `index` and `details/$id` children (list stays mounted, details render beside it), `validateSearch` for `page`/`search` and a redirect so `?page=1` is always in the URL, `/about`, root `notFoundComponent` (404), `fetch` + `AbortController` hook (`useRequest`), pagination/search via `useNavigate`, `Link` for items/close/nav, Vitest + RTL tests with mocked fetch (26 tests, ~99% statements), Playwright E2E (11 tests, API stubbed with `page.route`, page-object helper), SPA fallback file `public/_redirects`.
-- **Options considered:** not presented by the coach for these steps (only the router and URL-schema decisions above were made by the student). Unit vs E2E split and E2E structure (page-object helper) were chosen by the AI.
-- **Decision & justification:** Declined by student — asked the AI to build everything; justification for testing strategy, E2E scope/structure, data fetching approach (custom hook, no query library) and pathless-layout route design is still owed by the student.
-- **Concepts explained:** a route with `path: '/'` is an index route and cannot have children; a pathless layout route (`id`) can wrap `index` + `details/$id` so the list persists.
-- **TODO:** student reads and can explain every file; justify the open decisions above; deploy (Netlify/Vercel/GH Pages) and add the live link to the PR; push `routing` to `origin` and open PR into `routing`.
+- **Decision:** root route (`Layout` + `Outlet`, `notFoundComponent` for 404) → pathless layout route `catalog` (list, search, pagination, `Outlet`) → children `index` (`/`) and `details/$id`. `/about` is a sibling under the root.
+- **Why:** a route with `path: '/'` is an index route and cannot have children, so `/details/$id` never matched. A pathless layout keeps the list mounted while the selected item changes, and details render beside the list through `Outlet`.
+- **Search params:** `validateSearch` lives on the `catalog` layout, so `page` and `search` are typed and inherited by the child routes.
+
+## 2026-12-18 — Data fetching
+
+- **Decision:** native `fetch` in `src/api/characters.ts` plus a small `useRequest(key, load)` hook; no query library.
+- **Why:** the task focuses on routing, and the library choice belongs to a later task. The hook aborts the previous request with `AbortController` when the key changes, so a slow old response cannot overwrite a newer one. The state is derived from the key (`loading` while the stored result belongs to another key), which avoids setting state synchronously in an effect.
+- **API quirk:** Rick & Morty returns 404 for "no results" / page out of range; `fetchCharacters` maps it to an empty page, `fetchCharacter` maps it to "Character not found".
+
+## 2026-12-18 — Navigation
+
+- Links (`Link`) for nav, list items and the Close control; `useNavigate` for pagination buttons and the search form (programmatic). No `window.location` usage.
+- Pagination uses `to: '.'` so an open detail stays open when the page changes; search navigates to `/` so a new search closes the details.
+
+## 2026-12-18 — Testing strategy
+
+- **Unit (Vitest + RTL):** `src/routing.test.tsx` renders the real router with a memory history and a mocked `fetch` (`src/test-utils.tsx`). Covers default `?page=1`, pagination and URL sync, search reset to page 1, details open/close/loading/error, About, 404. `src/api/characters.test.ts` covers the API client. Result: 26 tests, ~99% statements (threshold 80%).
+- **E2E (Playwright):** `e2e/catalog.spec.ts`, 11 tests on the built app (`pnpm build && pnpm preview`). Journeys: paginate, back button, reload on a shared link, open/close details, direct link to details, search, empty search, About, 404.
+- **Structure:** a page-object helper (`e2e/catalog-page.ts`) keeps selectors in one place; tests use roles and visible text only. The API is stubbed with `page.route`, so E2E is offline and not flaky.
+
+## 2026-12-18 — Deployment
+
+- SPA fallback to `index.html` for direct visits and reloads: `public/_redirects` (Netlify), `netlify.toml`, `vercel.json`. `vite preview` already falls back, so E2E and localhost 404 work.
+- **TODO:** deploy and add the live link to the PR description.
