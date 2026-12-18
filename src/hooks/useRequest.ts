@@ -10,10 +10,6 @@ interface Settled<T> {
   result: Exclude<RequestState<T>, { status: 'loading' }>;
 }
 
-/**
- * Runs `load` whenever `key` changes and aborts the previous request.
- * While the stored result belongs to a different key the state is `loading`.
- */
 export function useRequest<T>(
   key: string,
   load: (signal: AbortSignal) => Promise<T>,

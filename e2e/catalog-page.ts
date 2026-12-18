@@ -28,7 +28,6 @@ async function fulfill(route: Route, body: unknown, status = 200) {
   });
 }
 
-/** Page object for the catalog. The Rick & Morty API is stubbed: tests stay offline and stable. */
 export class CatalogPage {
   constructor(private readonly page: Page) {}
 

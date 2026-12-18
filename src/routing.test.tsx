@@ -66,7 +66,9 @@ describe('pagination', () => {
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
     expect(screen.getByText('Character 3')).toBeInTheDocument();
   });
+});
 
+describe('page navigation', () => {
   it('keeps an open detail when the page changes', async () => {
     mockApi();
     const router = renderApp('/details/1?page=1');
@@ -194,7 +196,9 @@ describe('details (master-detail via Outlet)', () => {
     expect(router.state.location.pathname).toBe('/');
     expect(router.state.location.search).toEqual({ page: 2 });
   });
+});
 
+describe('details from a shared URL', () => {
   it('opens details directly from a shared URL', async () => {
     mockApi();
     renderApp('/details/4?page=2');

@@ -27,8 +27,6 @@ const rootRoute = createRootRoute({
   notFoundComponent: NotFound,
 });
 
-// Pathless layout: the list page. Its children (index and details) render beside the list
-// through <Outlet />. The list stays mounted while the selected item changes.
 const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: 'catalog',
@@ -36,7 +34,6 @@ const catalogRoute = createRoute({
     page: parsePage(raw.page),
     search: typeof raw.search === 'string' && raw.search !== '' ? raw.search : undefined,
   }),
-  // The page is always in the URL, even by default (?page=1).
   beforeLoad: ({ location, search }) => {
     if (!new URLSearchParams(location.searchStr).has('page')) {
       throw redirect({ to: location.pathname, search, replace: true });

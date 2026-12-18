@@ -33,7 +33,6 @@ function json(body: unknown, status = 200) {
   });
 }
 
-/** Replaces global fetch with an in-memory Rick & Morty API. Returns the spy. */
 export function mockApi({ pages = 3, delayDetails, delayList }: MockApiOptions = {}) {
   const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
     const url = new URL(input instanceof Request ? input.url : String(input));

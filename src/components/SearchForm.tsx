@@ -12,14 +12,12 @@ export function SearchForm({ search }: SearchFormProps) {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get('search');
     const text = typeof value === 'string' ? value.trim() : '';
-    // A new search always starts from page 1 and closes any open details.
     void navigate({ to: '/', search: { page: 1, search: text || undefined } });
   }
 
   return (
     <search>
       <form className="search-form" onSubmit={handleSubmit}>
-        {/* key re-syncs the uncontrolled input when the URL changes (back/forward). */}
         <input
           key={search ?? ''}
           type="search"

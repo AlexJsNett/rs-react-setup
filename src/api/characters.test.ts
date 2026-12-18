@@ -22,7 +22,7 @@ describe('fetchCharacters', () => {
 
   it('omits name when there is no search', async () => {
     const spy = respond(200, { info: { count: 0, pages: 0 }, results: [] });
-    await fetchCharacters(1, undefined);
+    await fetchCharacters(1);
     expect(String(spy.mock.calls[0]?.[0])).toBe('https://rickandmortyapi.com/api/character?page=1');
   });
 
@@ -36,7 +36,7 @@ describe('fetchCharacters', () => {
 
   it('throws on other errors', async () => {
     respond(500);
-    await expect(fetchCharacters(1, undefined)).rejects.toThrow('500');
+    await expect(fetchCharacters(1)).rejects.toThrow('500');
   });
 });
 

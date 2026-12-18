@@ -22,7 +22,7 @@ const EMPTY_PAGE: CharactersPage = { info: { count: 0, pages: 0 }, results: [] }
 
 export async function fetchCharacters(
   page: number,
-  search: string | undefined,
+  search?: string,
   signal?: AbortSignal,
 ): Promise<CharactersPage> {
   const params = new URLSearchParams({ page: String(page) });
@@ -30,7 +30,6 @@ export async function fetchCharacters(
     params.set('name', search);
   }
   const response = await fetch(`${API_URL}/character?${params.toString()}`, { signal });
-  // The API answers 404 when nothing matches the search (or the page is out of range).
   if (response.status === 404) {
     return EMPTY_PAGE;
   }
