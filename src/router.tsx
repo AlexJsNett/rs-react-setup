@@ -68,7 +68,11 @@ const routeTree = rootRoute.addChildren([
 ]);
 
 export function createAppRouter(history?: RouterHistory) {
-  return createRouter({ routeTree, history: history ?? createBrowserHistory() });
+  return createRouter({
+    routeTree,
+    history: history ?? createBrowserHistory(),
+    basepath: import.meta.env.BASE_URL,
+  });
 }
 
 declare module '@tanstack/react-router' {
