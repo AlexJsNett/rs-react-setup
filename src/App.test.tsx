@@ -7,7 +7,7 @@ describe('App', () => {
   it('renders the heading and the product list', async () => {
     vi.spyOn(api, 'fetchProducts').mockResolvedValue(sampleProducts);
     render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
     expect(await screen.findByRole('article', { name: 'Backpack' })).toBeInTheDocument();
   });
 });

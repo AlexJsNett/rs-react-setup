@@ -97,3 +97,10 @@
 - **Decision & justification:** student chose **3 (TanStack Router)**. Declined by student — chose but gave no reason. Justification still owed.
 - **Did:** installed `@tanstack/react-router`. No routes written yet.
 - **TODO:** route definition style (code-based or file-based with the Vite plugin), history type for GitHub Pages (browser history with a fallback, or hash history), URL schema, then the layout with the flyout and the cart page.
+
+## 2026-12-24 — Routes style and history
+
+- **Options considered:** routes a) code-based, b) file-based with the Vite plugin; history x) browser history (needs a fallback on GitHub Pages), y) hash history. Criteria: size of new things, explicit versus generated, testing, GitHub Pages, preview/E2E.
+- **Decision & justification (student's words):** **a and y** — "because it is simpler."
+- **Did:** `src/router.tsx` — root layout (header, nav with links, `Outlet`), route `/` (product list), route `/cart` (placeholder heading), `createAppRouter(history)` so tests can pass a memory history; `App` renders `RouterProvider`. Tests in `src/router.test.tsx`.
+- **TODO:** student gives a more specific reason (what exactly is simpler); the flyout in the layout; the real cart page; `localStorage`; theme Context.

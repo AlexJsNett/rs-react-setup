@@ -1,10 +1,6 @@
-import { ProductList } from './components/ProductList';
+import { RouterProvider } from '@tanstack/react-router';
+import { router } from './router';
 
 export function App() {
-  return (
-    <main>
-      <h1>Mini-shop</h1>
-      <ProductList />
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
