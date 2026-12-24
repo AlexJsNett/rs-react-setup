@@ -66,10 +66,8 @@ describe('CartFlyout price states', () => {
     useShopStore.setState({ items: [{ productId: 1, quantity: 1 }] });
     vi.spyOn(api, 'fetchProducts').mockImplementation(
       () =>
-        new Promise<Product[]>((resolve) => {
-          setTimeout(() => {
-            resolve(sampleProducts);
-          }, 1000);
+        new Promise<Product[]>(() => {
+          // never settles: the products stay in the loading state for this test
         }),
     );
     renderAt('/cart');
@@ -81,6 +79,9 @@ describe('CartFlyout price states', () => {
     useShopStore.setState({ items: [{ productId: 1, quantity: 1 }] });
     vi.spyOn(api, 'fetchProducts').mockRejectedValue(new Error('boom'));
     renderAt('/cart');
-    expect(await screen.findByText('Total: unavailable')).toBeInTheDocument();
+    await screen.findByRole('alert');
+    expect(screen.getByRole('complementary', { name: 'Cart summary' })).toHaveTextContent(
+      'Total: unavailable',
+    );
   });
 });

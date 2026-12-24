@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router';
 import type { RouterHistory } from '@tanstack/react-router';
 import { CartFlyout } from './components/CartFlyout';
+import { CartPage } from './components/CartPage';
 import { ProductList } from './components/ProductList';
 
 function RootLayout() {
@@ -35,11 +36,10 @@ const productsRoute = createRoute({
   component: ProductList,
 });
 
-// Placeholder: the real cart page comes in the next step.
 const cartRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/cart',
-  component: () => <h2>Cart</h2>,
+  component: CartPage,
 });
 
 const routeTree = rootRoute.addChildren([productsRoute, cartRoute]);

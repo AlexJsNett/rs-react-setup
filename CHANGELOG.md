@@ -111,3 +111,10 @@
 - **Decision & justification (student's words):** **a** — "because the task requires only the count and the total."
 - **Did:** `CartFlyout.tsx` in the root layout (outside the switched pages), uses `useProducts()` so products load even when the page is opened at `/cart`, and the two selectors; total shows `Loading…` while `null`, `unavailable` when products failed; sticky CSS in `src/styles.css`; tests (5). Assistant's assumption: the Retry button + reload hint live on the cart page, not in the flyout.
 - **TODO:** student answers the two router questions (why the flyout sits in the layout; why `items` survive the page change); real cart page (rows, quantity +/−, delete, price states, Retry); `localStorage`; theme Context.
+
+## 2026-12-24 — Cart page and rows
+
+- **Options considered:** a) `CartPage` + a `CartRow` component per item, b) everything in one `CartPage`. Criteria: partial updates (does a change in one row re-render the others), where the title and price come from, "product not found" state, number of tests.
+- **Decision & justification (student's words):** **a** — "because a row is a separate component."
+- **Did:** `CartRow.tsx` (subscribes only to its own item and product; minus disabled at 1; plus; delete), `CartPage.tsx` (rows from a shallow-compared list of ids, total, error block with Retry and the reload hint), `formatPriceLabel` helper shared with the flyout, route `/cart` uses `CartPage`; tests. Quantity is always shown; price shows `Loading…` or `unavailable` (the student's decisions).
+- **TODO:** student answers the two router questions; `localStorage` persistence; theme Context; E2E; styles; README rationale; deploy; PR.
