@@ -69,3 +69,10 @@
 
 - **Justification for A (student's words):** "It stores nothing in state because the price can change in products; if the price changes, it must be recalculated." This closes the "justification owed" for A.
 - **Correction by the assistant:** while products are loading, `selectCartTotal` returns `null` (not a number); the UI shows loading for `null`. The student understood the recalculation idea but described the result of loading incorrectly.
+
+## 2026-12-24 — Product list: who loads the products
+
+- **Options considered:** A) `ProductList` calls `loadProducts()` in `useEffect`, B) the parent (`App`) loads and the list only shows, C) custom hook `useProducts()` that loads and returns the state. Criteria: StrictMode double effect, who owns "when to load", testing, reuse, three states (loading, error with Retry, success). Reading: `docs/hooks.md`.
+- **Decision & justification (student's words):** **C** — "because the hook is reused."
+- **Did:** `src/hooks/useProducts.ts` + tests: loads on mount, one request in StrictMode (the store's status check), error + retry. Small piece by the assistant.
+- **TODO:** student explains why StrictMode still sends one request; `ProductList` component (three states, Add to cart); cart UI.
