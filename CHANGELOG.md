@@ -44,3 +44,10 @@
 - **Decision & justification (student's words):** **A** — "I think one store with two slices is the best; what is the point of separate stores if products are one entity?" Note from the assistant: the cart and products stay two separate slices; the stronger reason for one store is that the cart needs product prices for totals.
 - **Did:** `cartSlice.ts` and `productsSlice.ts` (slices via `StateCreator`), `shopStore.ts` combines them into `useShopStore`; tests moved to the new store. No behavior change. Selectors are still how components subscribe, so partial updates stay.
 - **TODO:** student explains in their own words why selectors matter with one store; totals selector next; cart UI.
+
+## 2026-12-24 — Cart when product data is not available
+
+- **Options considered:** 1) total counts only known products, 2) "total unavailable" (+ retry) until products load, 3) store a price snapshot in each cart item, 4) hide the cart until products load. Criteria: honesty of the shown total, price changes after adding, what `localStorage` keeps, code and test size, can the user keep using the site.
+- **Decision & justification (student's words):** show the cart rows, but do not show the numbers that depend on the API; show a loading state for them. "Quantity can also change, so loading on them." The student also asked what to do if products always fail (error).
+- **Assistant's clarification (to be confirmed by student):** quantity comes from the cart (the user's own data), so it can always be shown; the values that depend on products are title, image, price and total. Leaning of the decision = option 2 for prices and totals; the error case (products always fail) still needs its own answer: show a message and a retry button instead of loading forever.
+- **TODO:** student confirms the wording and answers the error case; then the totals selector (A/B/C) and the cart UI.
