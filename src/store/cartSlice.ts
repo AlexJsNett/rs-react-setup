@@ -1,18 +1,19 @@
-import { create } from 'zustand';
+import type { StateCreator } from 'zustand';
+import type { ShopState } from './shopStore';
 
 export interface CartItem {
   productId: number;
   quantity: number;
 }
 
-interface CartState {
+export interface CartSlice {
   items: CartItem[];
   addItem: (productId: number) => void;
   removeItem: (productId: number) => void;
   setQuantity: (productId: number, quantity: number) => void;
 }
 
-export const useCartStore = create<CartState>()((set) => ({
+export const createCartSlice: StateCreator<ShopState, [], [], CartSlice> = (set) => ({
   items: [],
 
   addItem: (productId) => {
@@ -43,4 +44,4 @@ export const useCartStore = create<CartState>()((set) => ({
       ),
     }));
   },
-}));
+});

@@ -37,3 +37,10 @@
 - **Decision & justification (student's words):** quantity cannot go below 1; an item is removed only with a delete button (a cross in the corner of the product card). "Only then delete, you can't make it less than one."
 - **Did:** `setQuantity` ignores a value below 1 (the item stays as it was); tests updated. Assumption by the assistant: ignore instead of clamping to 1 — to be confirmed. The delete button comes with the cart UI.
 - **TODO:** student confirms "ignore" vs "set to 1"; cart UI with minus button disabled at 1 and a delete button.
+
+## 2026-12-24 — Store shape re-check: one store, two slices
+
+- **Options considered:** A) one store with two slices, B) two separate stores (earlier choice). Question that reopened it: where does the cart total get the product price from.
+- **Decision & justification (student's words):** **A** — "I think one store with two slices is the best; what is the point of separate stores if products are one entity?" Note from the assistant: the cart and products stay two separate slices; the stronger reason for one store is that the cart needs product prices for totals.
+- **Did:** `cartSlice.ts` and `productsSlice.ts` (slices via `StateCreator`), `shopStore.ts` combines them into `useShopStore`; tests moved to the new store. No behavior change. Selectors are still how components subscribe, so partial updates stay.
+- **TODO:** student explains in their own words why selectors matter with one store; totals selector next; cart UI.

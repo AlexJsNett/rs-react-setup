@@ -1,17 +1,18 @@
-import { create } from 'zustand';
+import type { StateCreator } from 'zustand';
 import { fetchProducts } from '../api/products';
 import type { Product } from '../types';
+import type { ShopState } from './shopStore';
 
 type ProductsStatus = 'idle' | 'loading' | 'success' | 'error';
 
-interface ProductsState {
+export interface ProductsSlice {
   status: ProductsStatus;
   products: Product[];
   error: string | null;
   loadProducts: () => Promise<void>;
 }
 
-export const useProductsStore = create<ProductsState>()((set, get) => ({
+export const createProductsSlice: StateCreator<ShopState, [], [], ProductsSlice> = (set, get) => ({
   status: 'idle',
   products: [],
   error: null,
@@ -30,4 +31,4 @@ export const useProductsStore = create<ProductsState>()((set, get) => ({
       set({ status: 'error', error: message });
     }
   },
-}));
+});
