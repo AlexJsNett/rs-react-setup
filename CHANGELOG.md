@@ -83,3 +83,10 @@
 - **Decision & justification (student's words):** **a** — "because the button is in the card."
 - **Did:** `ProductCard.tsx` (title, price, Add to cart; subscribes only to the `addItem` action), `ProductList.tsx` (loading, error with Retry + reload hint, success), tests; `App` now renders the list. Neither component reads `items`, so adding to the cart re-renders nobody in the list. No CSS yet.
 - **TODO:** student answers the two earlier questions (StrictMode one request; why no `AbortController`); cart UI with the three price states; `localStorage` persistence; theme Context; E2E; styles; deploy; PR.
+
+## 2026-12-24 — Cart UI: flyout and cart page
+
+- **Options considered:** A) cart on the same page, B) flyout only, C) flyout plus a cart page. Criteria: Feature 4 ("sticky flyout, persists across navigation"), where quantity and delete live, three price states, number of components and tests.
+- **Decision & justification:** student chose **C** (flyout and cart page). Declined by student — chose C but gave no reason. Justification still owed.
+- **Consequence noted by the assistant:** a cart page and "persists across navigation" mean the app needs routes, so a router decision comes next (Task 2 branch exists in the student's repo; the course doc `docs/router.md` is available).
+- **TODO:** router decision (library, mode, URL schema, how it works on GitHub Pages); then the flyout, the cart page, `localStorage`.
