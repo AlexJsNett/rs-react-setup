@@ -145,3 +145,8 @@
 - **Did:** the assistant offered the student to write the remaining specs themselves; the student answered "you write". Written by the assistant: `change-quantity.spec.ts`, `cart-persists.spec.ts`, `theme-toggle.spec.ts`, same pattern (mocked API, roles and names, one scenario per file). Recorded honestly: these three specs are not the student's own code.
 - **Decision & justification:** student declined to write them ("you write"). Declined by student — justification not asked.
 - **TODO:** student reads the three specs and can explain each step.
+
+## 2026-12-24 — Build base path (tooling)
+
+- **Did:** `base: './'` in `vite.config.ts` so the built app loads its assets from a sub-path (needed for any static hosting under a repo path). No design choice. Manual check on `vite preview` against the real FakeStore API: products load, add to cart works, flyout shows `Items: 3`, `Total: $154.55`, dark theme works, browser console has no errors.
+- **TODO:** deploy decision (where to host; the GitHub Pages site of this repo is already used by Task 1), Feature 6 rationale written by the student, PR.
