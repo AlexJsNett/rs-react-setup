@@ -51,3 +51,9 @@
 - **Decision & justification (student's words):** show the cart rows, but do not show the numbers that depend on the API; show a loading state for them. "Quantity can also change, so loading on them." The student also asked what to do if products always fail (error).
 - **Assistant's clarification (to be confirmed by student):** quantity comes from the cart (the user's own data), so it can always be shown; the values that depend on products are title, image, price and total. Leaning of the decision = option 2 for prices and totals; the error case (products always fail) still needs its own answer: show a message and a retry button instead of loading forever.
 - **TODO:** student confirms the wording and answers the error case; then the totals selector (A/B/C) and the cart UI.
+
+## 2026-12-24 — Error state of the cart prices
+
+- **Options considered:** a) Retry button only, b) text "reload the page" only, c) Retry button plus a hint to reload if it keeps failing. Criteria: what stays on screen, risk of endless clicking, cart survives a reload only after `localStorage` persistence exists, code size.
+- **Decision & justification:** student chose **c** ("this option", read by the assistant as c). Reason from the student's earlier words: "a Retry button, but maybe the user should reload the page, there could be some failure."
+- **TODO:** cart UI shows three states for prices and totals (loading, success, error); persistence in `localStorage` must exist before the reload hint is safe; student still has to pick how totals are computed (A selector, B in component, C stored in state).
