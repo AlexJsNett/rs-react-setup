@@ -28,16 +28,20 @@ export function CartPage() {
           <p>If it keeps failing, reload the page.</p>
         </div>
       )}
-      {productIds.length === 0 ? (
-        <p className="notice">Your cart is empty.</p>
-      ) : (
-        <ul className="cart-list">
-          {productIds.map((productId) => (
-            <CartRow key={productId} productId={productId} />
-          ))}
-        </ul>
-      )}
-      <p className="cart-total">Total: {formatPriceLabel(total, status === 'error')}</p>
+      <div className="cart-layout">
+        {productIds.length === 0 ? (
+          <p className="notice">Your cart is empty.</p>
+        ) : (
+          <ul className="cart-list">
+            {productIds.map((productId) => (
+              <CartRow key={productId} productId={productId} />
+            ))}
+          </ul>
+        )}
+        <div className="cart-summary">
+          <p className="cart-total">Total: {formatPriceLabel(total, status === 'error')}</p>
+        </div>
+      </div>
     </section>
   );
 }

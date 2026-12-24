@@ -166,3 +166,14 @@
 
 - **Did:** CSS and class names only, no behavior change: dark frosted header and cart flyout, warm neutrals, orange actions, responsive product grid and cart rows (mobile, tablet, desktop), light and dark themes. The design source is the `design.md` the student pasted. `CartRow` controls split into a small subcomponent to stay under the lint line limit.
 - **TODO:** student reviews the look; next the student asked for a redesign like an online electronics shop (allo.ua style).
+
+## 2026-12-24 — Styling v2 plan: online electronics shop look (allo.ua-like)
+
+- **Plan (visual only, no new features, no behavior change):**
+  1. Tokens: light gray page, white cards, dark text, one green accent for buy actions, big bold prices; light and dark themes keep working through the same CSS variables.
+  2. Header: white sticky bar with a logo mark and text, nav links as pills (active = soft green), theme toggle on the right.
+  3. Product grid: 2 columns on mobile, 3 on tablet, 4 and more on desktop; card = image on top, two-line title, large price, green "Add to cart" button; hover raises the card.
+  4. Cart flyout (Feature 4): floating card at the bottom right on desktop, full-width bar at the bottom on mobile; always visible.
+  5. Cart page: on desktop rows on the left and a sticky summary card (total) on the right; on mobile everything stacked.
+  6. Check: screenshots at mobile, tablet, desktop in light and dark, no horizontal scroll, unit and E2E tests green.
+- **Note:** the allo.ua site could not be loaded by the assistant; the plan follows the common layout of such shops and does not copy the brand's exact colors or logo.
