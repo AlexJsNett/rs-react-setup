@@ -138,4 +138,10 @@
 - **Options considered:** a) one spec file per scenario, b) one file with shared mock, c) page-object helpers. Criteria: runs against the built app, deterministic (mocked FakeStore), readability, amount of code.
 - **Decision & justification (student's words):** **a** — "because one scenario, one file."
 - **Did:** first spec `e2e/add-to-cart.spec.ts` (mock with `page.route`, add two products, check count and total). Written by the assistant as the pattern for the others.
-- **TODO:** student writes the other three specs (change quantity, cart persists across navigation and reload, theme toggle) following this pattern; the assistant reviews. README rationale; deploy; PR.
+- **TODO:** README rationale; deploy; PR.
+
+## 2026-12-24 — E2E: the other three specs written by the assistant
+
+- **Did:** the assistant offered the student to write the remaining specs themselves; the student answered "you write". Written by the assistant: `change-quantity.spec.ts`, `cart-persists.spec.ts`, `theme-toggle.spec.ts`, same pattern (mocked API, roles and names, one scenario per file). Recorded honestly: these three specs are not the student's own code.
+- **Decision & justification:** student declined to write them ("you write"). Declined by student — justification not asked.
+- **TODO:** student reads the three specs and can explain each step.
