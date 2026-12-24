@@ -23,3 +23,10 @@
 - **Did:** `src/types.ts` (`Product`), `src/api/products.ts` (`fetchProducts` with response check), `src/store/productsStore.ts` (`status`, `products`, `error`, `loadProducts`), with tests. Written by the assistant in a small piece. Assumptions to confirm by the student: `loadProducts` does nothing if already loading or loaded; errors become a short message in the store; no `AbortController` for now (the request is not tied to a component).
 - **Concepts explained:** async action inside a Zustand store; why the E2E tests will need a mocked FakeStore (`page.route`) for stable runs.
 - **TODO:** student explains the store back; the note that C means rewriting this in Task 4 (Query) is accepted; E2E mock approach; UI list of products.
+
+## 2026-12-24 — Student answers (review of stores)
+
+- **Zustand justification (student's words):** "Redux is better for big enterprise projects; for small ones Zustand is enough." This closes the "justification owed" for Zustand.
+- **Two stores:** student first said "they are not related, products are products and the cart is the cart", then wondered if one store would be better because a cart item needs its product by id. The decision is open for re-check (see TODO).
+- **Review answers:** the new array reference triggers the render (correct); a second `loadProducts()` while loading — student thought it loads again (to be corrected: it returns early); questions 3 and 7 were not understood and were re-explained; question 8: "not sure it is worth rewriting anything".
+- **TODO:** student re-confirms or changes decision 1-B (two stores) after the question about totals; student answers again questions 3, 4, 7.
