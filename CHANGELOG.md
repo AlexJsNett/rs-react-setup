@@ -15,3 +15,11 @@
 - **Decision & justification:** student chose **1-B (two separate stores)** and **2-X (array of `{ productId, quantity }`)**. Declined by student — chose but gave no reason. Justification still owed.
 - **Did:** `src/store/cartStore.ts` — small piece by the assistant: `items`, `addItem`, `removeItem`, `setQuantity`, immutable updates. Assumptions to confirm by the student: adding an existing product adds 1 to its quantity; `setQuantity` with 0 or less removes the item; `setQuantity` for a product not in the cart does nothing. Tests in `src/store/cartStore.test.ts`.
 - **TODO:** student explains the store back and confirms the assumptions; products store depends on the async decision (still open); totals selector; `localStorage` persistence; Context for theme.
+
+## 2026-12-24 — How to load products (async)
+
+- **Options considered:** A) local `products.json`, B) `fetch` in a hook, C) `fetch` inside a Zustand action, D) TanStack Query now. Internet notes were read (TanStack docs, Zustand discussion, Playwright mocking docs, FakeStore has no published uptime/limits). Criteria the student named: async practice, E2E reliability, reading volume.
+- **Decision & justification (student's words):** **C** — "let it be C as a pet project to practice."
+- **Did:** `src/types.ts` (`Product`), `src/api/products.ts` (`fetchProducts` with response check), `src/store/productsStore.ts` (`status`, `products`, `error`, `loadProducts`), with tests. Written by the assistant in a small piece. Assumptions to confirm by the student: `loadProducts` does nothing if already loading or loaded; errors become a short message in the store; no `AbortController` for now (the request is not tied to a component).
+- **Concepts explained:** async action inside a Zustand store; why the E2E tests will need a mocked FakeStore (`page.route`) for stable runs.
+- **TODO:** student explains the store back; the note that C means rewriting this in Task 4 (Query) is accepted; E2E mock approach; UI list of products.
