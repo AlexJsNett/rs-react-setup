@@ -34,15 +34,13 @@ export const useCartStore = create<CartState>()((set) => ({
   },
 
   setQuantity: (productId, quantity) => {
-    set((state) => {
-      if (quantity <= 0) {
-        return { items: state.items.filter((item) => item.productId !== productId) };
-      }
-      return {
-        items: state.items.map((item) =>
-          item.productId === productId ? { ...item, quantity } : item,
-        ),
-      };
-    });
+    if (quantity < 1) {
+      return;
+    }
+    set((state) => ({
+      items: state.items.map((item) =>
+        item.productId === productId ? { ...item, quantity } : item,
+      ),
+    }));
   },
 }));

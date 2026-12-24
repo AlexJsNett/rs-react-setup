@@ -47,10 +47,11 @@ describe('cart store quantity', () => {
     expect(useCartStore.getState().items).toEqual([{ productId: 1, quantity: 5 }]);
   });
 
-  it('removes the product when the quantity is 0 or less', () => {
+  it('ignores a quantity below 1 and keeps the item as it was', () => {
     useCartStore.getState().addItem(1);
     useCartStore.getState().setQuantity(1, 0);
-    expect(useCartStore.getState().items).toEqual([]);
+    useCartStore.getState().setQuantity(1, -3);
+    expect(useCartStore.getState().items).toEqual([{ productId: 1, quantity: 1 }]);
   });
 
   it('ignores a quantity for a product that is not in the cart', () => {

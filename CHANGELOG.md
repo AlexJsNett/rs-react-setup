@@ -30,3 +30,10 @@
 - **Two stores:** student first said "they are not related, products are products and the cart is the cart", then wondered if one store would be better because a cart item needs its product by id. The decision is open for re-check (see TODO).
 - **Review answers:** the new array reference triggers the render (correct); a second `loadProducts()` while loading — student thought it loads again (to be corrected: it returns early); questions 3 and 7 were not understood and were re-explained; question 8: "not sure it is worth rewriting anything".
 - **TODO:** student re-confirms or changes decision 1-B (two stores) after the question about totals; student answers again questions 3, 4, 7.
+
+## 2026-12-24 — Quantity below 1
+
+- **Options considered:** quantity 0 a) removes the item, b) keeps a "0 pcs" row, c) is not allowed. The student first said "it disappears", then changed their mind.
+- **Decision & justification (student's words):** quantity cannot go below 1; an item is removed only with a delete button (a cross in the corner of the product card). "Only then delete, you can't make it less than one."
+- **Did:** `setQuantity` ignores a value below 1 (the item stays as it was); tests updated. Assumption by the assistant: ignore instead of clamping to 1 — to be confirmed. The delete button comes with the cart UI.
+- **TODO:** student confirms "ignore" vs "set to 1"; cart UI with minus button disabled at 1 and a delete button.
