@@ -7,6 +7,7 @@ import {
   Outlet,
 } from '@tanstack/react-router';
 import type { RouterHistory } from '@tanstack/react-router';
+import { CartFlyout } from './components/CartFlyout';
 import { ProductList } from './components/ProductList';
 
 function RootLayout() {
@@ -21,6 +22,7 @@ function RootLayout() {
       <main>
         <Outlet />
       </main>
+      <CartFlyout />
     </>
   );
 }

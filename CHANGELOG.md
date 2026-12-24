@@ -104,3 +104,10 @@
 - **Decision & justification (student's words):** **a and y** — "because it is simpler."
 - **Did:** `src/router.tsx` — root layout (header, nav with links, `Outlet`), route `/` (product list), route `/cart` (placeholder heading), `createAppRouter(history)` so tests can pass a memory history; `App` renders `RouterProvider`. Tests in `src/router.test.tsx`.
 - **TODO:** student gives a more specific reason (what exactly is simpler); the flyout in the layout; the real cart page; `localStorage`; theme Context.
+
+## 2026-12-24 — Cart flyout
+
+- **Options considered:** a) only count and total with a link to the cart page, b) count, total and a mini list with buttons, c) other. Criteria: what Feature 4 asks, the three price states (total can be `null`), amount of code and tests, partial updates.
+- **Decision & justification (student's words):** **a** — "because the task requires only the count and the total."
+- **Did:** `CartFlyout.tsx` in the root layout (outside the switched pages), uses `useProducts()` so products load even when the page is opened at `/cart`, and the two selectors; total shows `Loading…` while `null`, `unavailable` when products failed; sticky CSS in `src/styles.css`; tests (5). Assistant's assumption: the Retry button + reload hint live on the cart page, not in the flyout.
+- **TODO:** student answers the two router questions (why the flyout sits in the layout; why `items` survive the page change); real cart page (rows, quantity +/−, delete, price states, Retry); `localStorage`; theme Context.
