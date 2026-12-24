@@ -33,7 +33,9 @@ describe('theme context', () => {
   });
 
   it('throws when useTheme is used outside the provider', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => {
+      // silence the expected React error log
+    });
     expect(() => renderHook(() => useTheme())).toThrow('useTheme must be used inside');
     vi.restoreAllMocks();
   });
