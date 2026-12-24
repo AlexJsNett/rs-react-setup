@@ -76,3 +76,10 @@
 - **Decision & justification (student's words):** **C** — "because the hook is reused."
 - **Did:** `src/hooks/useProducts.ts` + tests: loads on mount, one request in StrictMode (the store's status check), error + retry. Small piece by the assistant.
 - **TODO:** student explains why StrictMode still sends one request; `ProductList` component (three states, Add to cart); cart UI.
+
+## 2026-12-24 — Product list and card
+
+- **Options considered:** a) `ProductCard` per product + `ProductList` that renders the cards, b) one component with the list and all buttons, c) other. Criteria: partial updates (who subscribes to `items`), three states, where the button lives.
+- **Decision & justification (student's words):** **a** — "because the button is in the card."
+- **Did:** `ProductCard.tsx` (title, price, Add to cart; subscribes only to the `addItem` action), `ProductList.tsx` (loading, error with Retry + reload hint, success), tests; `App` now renders the list. Neither component reads `items`, so adding to the cart re-renders nobody in the list. No CSS yet.
+- **TODO:** student answers the two earlier questions (StrictMode one request; why no `AbortController`); cart UI with the three price states; `localStorage` persistence; theme Context; E2E; styles; deploy; PR.
