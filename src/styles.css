@@ -1,8 +1,25 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #15171c;
+  --fg: #eceff4;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
 .cart-flyout {
   position: sticky;
   bottom: 0;
   padding: 0.5rem 1rem;
-  background: Canvas;
+  background: var(--bg);
   border-top: 1px solid currentColor;
   display: flex;
   gap: 1rem;

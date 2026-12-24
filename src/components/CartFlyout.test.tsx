@@ -4,12 +4,17 @@ import userEvent from '@testing-library/user-event';
 import * as api from '../api/products';
 import { createAppRouter } from '../router';
 import { useShopStore } from '../store/shopStore';
+import { ThemeProvider } from '../theme/ThemeProvider';
 import { sampleProducts } from '../test-utils';
 import type { Product } from '../types';
 
 function renderAt(path: string) {
   const router = createAppRouter(createMemoryHistory({ initialEntries: [path] }));
-  render(<RouterProvider router={router} />);
+  render(
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>,
+  );
 }
 
 describe('CartFlyout', () => {

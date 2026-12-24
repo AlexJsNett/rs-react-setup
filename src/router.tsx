@@ -10,12 +10,14 @@ import type { RouterHistory } from '@tanstack/react-router';
 import { CartFlyout } from './components/CartFlyout';
 import { CartPage } from './components/CartPage';
 import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
 
 function RootLayout() {
   return (
     <>
       <header>
         <h1>Mini-shop</h1>
+        <ThemeToggle />
         <nav aria-label="Main">
           <Link to="/">Products</Link> <Link to="/cart">Cart</Link>
         </nav>

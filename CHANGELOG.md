@@ -125,3 +125,10 @@
 - **Decision & justification:** student chose **a** (Zustand `persist` middleware). Declined by student — chose a but gave no reason. Justification still owed.
 - **Did:** `shopStore.ts` wraps the store with `persist` (`partialize` saves only `items`, `merge` ignores bad data), `persistedCart.ts` (storage key `mini-shop:cart` and the shape check), slice types updated for the middleware; tests: saved data has no products or status, restore after reload, wrong shape and invalid JSON are ignored. Written by the assistant.
 - **TODO:** student explains why only `items` are saved and why `merge` checks the shape; theme Context; E2E; styles; README rationale (Context vs store); deploy; PR (target: branch `state-management`, deadline 2026-12-29 01:58).
+
+## 2026-12-24 — Theme through Context
+
+- **Options considered:** what the Context holds — a) only `theme` and `toggleTheme`, b) plus saving the choice, c) plus the system theme. Criteria: the task asks for Context API, a switch at the top and the whole app themed; how many components read the theme and how often it changes.
+- **Decision & justification (student's words):** **a** — "because only the theme and the toggle."
+- **Did:** `src/theme/` (`themeContext.ts`, `useTheme.ts`, `ThemeProvider.tsx`), `ThemeToggle.tsx` in the layout header, `data-theme` set on `<html>` inside `useEffect` (the one allowed DOM access), CSS variables for light/dark in `styles.css`; provider added around the router; tests for the provider, the toggle and the error outside the provider.
+- **TODO:** Feature 6 — the student writes the "why theme is in Context and the cart is in the store" rationale (README or CHANGELOG) in their own words; E2E; README; deploy; PR (branch `state-management`, deadline 2026-12-29 01:58).
