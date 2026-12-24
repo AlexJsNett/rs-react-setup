@@ -150,3 +150,10 @@
 
 - **Did:** `base: './'` in `vite.config.ts` so the built app loads its assets from a sub-path (needed for any static hosting under a repo path). No design choice. Manual check on `vite preview` against the real FakeStore API: products load, add to cart works, flyout shows `Items: 3`, `Total: $154.55`, dark theme works, browser console has no errors.
 - **TODO:** deploy decision (where to host; the GitHub Pages site of this repo is already used by Task 1), Feature 6 rationale written by the student, PR.
+
+## 2026-12-24 — Deployment
+
+- **Options considered:** A) GitHub Pages of the same repository (replaces the Task 1 site), B) Netlify or Vercel (separate URL, needs an account), C) one Pages site with sub-folders for both tasks. Criteria: not breaking the Task 1 link, student actions needed, workflow simplicity, login needed or not.
+- **Decision & justification:** student chose **A**. Declined by student — chose A but gave no reason. Justification still owed. Known consequence, told to the student: the live link in the Task 1 pull request will show this Mini-shop after the deploy.
+- **Did:** `.github/workflows/deploy.yml` (same as Task 1, triggers on `state-management` and `state-management_*`); build uses `pnpm build`.
+- **TODO:** push, check the Actions run and the live URL; student's Feature 6 text; PR.
