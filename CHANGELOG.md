@@ -90,3 +90,10 @@
 - **Decision & justification:** student chose **C** (flyout and cart page). Declined by student — chose C but gave no reason. Justification still owed.
 - **Consequence noted by the assistant:** a cart page and "persists across navigation" mean the app needs routes, so a router decision comes next (Task 2 branch exists in the student's repo; the course doc `docs/router.md` is available).
 - **TODO:** router decision (library, mode, URL schema, how it works on GitHub Pages); then the flyout, the cart page, `localStorage`.
+
+## 2026-12-24 — Router
+
+- **Options considered:** 1) React Router declarative, 2) React Router data mode, 3) TanStack Router, 4) no router (panel state). Criteria: stack used in Task 2, a `/cart` URL for E2E, GitHub Pages fallback, reading and code size, flyout outside the switched pages. Reading: `docs/router.md`.
+- **Decision & justification:** student chose **3 (TanStack Router)**. Declined by student — chose but gave no reason. Justification still owed.
+- **Did:** installed `@tanstack/react-router`. No routes written yet.
+- **TODO:** route definition style (code-based or file-based with the Vite plugin), history type for GitHub Pages (browser history with a fallback, or hash history), URL schema, then the layout with the flyout and the cart page.

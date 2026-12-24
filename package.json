@@ -22,6 +22,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@tanstack/react-router": "^1.172.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "zustand": "^5.1.1"
