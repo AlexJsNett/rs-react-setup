@@ -132,3 +132,10 @@
 - **Decision & justification (student's words):** **a** — "because only the theme and the toggle."
 - **Did:** `src/theme/` (`themeContext.ts`, `useTheme.ts`, `ThemeProvider.tsx`), `ThemeToggle.tsx` in the layout header, `data-theme` set on `<html>` inside `useEffect` (the one allowed DOM access), CSS variables for light/dark in `styles.css`; provider added around the router; tests for the provider, the toggle and the error outside the provider.
 - **TODO:** Feature 6 — the student writes the "why theme is in Context and the cart is in the store" rationale (README or CHANGELOG) in their own words; E2E; README; deploy; PR (branch `state-management`, deadline 2026-12-29 01:58).
+
+## 2026-12-24 — E2E scope and structure
+
+- **Options considered:** a) one spec file per scenario, b) one file with shared mock, c) page-object helpers. Criteria: runs against the built app, deterministic (mocked FakeStore), readability, amount of code.
+- **Decision & justification (student's words):** **a** — "because one scenario, one file."
+- **Did:** first spec `e2e/add-to-cart.spec.ts` (mock with `page.route`, add two products, check count and total). Written by the assistant as the pattern for the others.
+- **TODO:** student writes the other three specs (change quantity, cart persists across navigation and reload, theme toggle) following this pattern; the assistant reviews. README rationale; deploy; PR.
