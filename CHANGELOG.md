@@ -118,3 +118,10 @@
 - **Decision & justification (student's words):** **a** — "because a row is a separate component."
 - **Did:** `CartRow.tsx` (subscribes only to its own item and product; minus disabled at 1; plus; delete), `CartPage.tsx` (rows from a shallow-compared list of ids, total, error block with Retry and the reload hint), `formatPriceLabel` helper shared with the flyout, route `/cart` uses `CartPage`; tests. Quantity is always shown; price shows `Loading…` or `unavailable` (the student's decisions).
 - **TODO:** student answers the two router questions; `localStorage` persistence; theme Context; E2E; styles; README rationale; deploy; PR.
+
+## 2026-12-24 — Cart persistence (`localStorage`)
+
+- **Options considered:** a) Zustand `persist` middleware, b) own `subscribe` + read/write code, c) a `useLocalStorage`-style hook. Criteria: what is saved (only `items`), broken data in storage, testing, new reading. Reading: Zustand docs about `persist`.
+- **Decision & justification:** student chose **a** (Zustand `persist` middleware). Declined by student — chose a but gave no reason. Justification still owed.
+- **Did:** `shopStore.ts` wraps the store with `persist` (`partialize` saves only `items`, `merge` ignores bad data), `persistedCart.ts` (storage key `mini-shop:cart` and the shape check), slice types updated for the middleware; tests: saved data has no products or status, restore after reload, wrong shape and invalid JSON are ignored. Written by the assistant.
+- **TODO:** student explains why only `items` are saved and why `merge` checks the shape; theme Context; E2E; styles; README rationale (Context vs store); deploy; PR (target: branch `state-management`, deadline 2026-12-29 01:58).

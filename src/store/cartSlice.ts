@@ -13,7 +13,12 @@ export interface CartSlice {
   setQuantity: (productId: number, quantity: number) => void;
 }
 
-export const createCartSlice: StateCreator<ShopState, [], [], CartSlice> = (set) => ({
+export const createCartSlice: StateCreator<
+  ShopState,
+  [['zustand/persist', unknown]],
+  [],
+  CartSlice
+> = (set) => ({
   items: [],
 
   addItem: (productId) => {

@@ -12,7 +12,12 @@ export interface ProductsSlice {
   loadProducts: () => Promise<void>;
 }
 
-export const createProductsSlice: StateCreator<ShopState, [], [], ProductsSlice> = (set, get) => ({
+export const createProductsSlice: StateCreator<
+  ShopState,
+  [['zustand/persist', unknown]],
+  [],
+  ProductsSlice
+> = (set, get) => ({
   status: 'idle',
   products: [],
   error: null,
