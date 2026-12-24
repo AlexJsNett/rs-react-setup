@@ -64,3 +64,8 @@
 - **Decision & justification:** student chose **A** (answered "the third option is the best"). Declined by student — chose A but gave no reason. Justification still owed.
 - **Did:** `src/store/selectors.ts` — `selectCartCount(state)` and `selectCartTotal(state)` + tests. Assumptions by the assistant, to confirm: the total is `null` when any cart item has no product yet (the UI shows loading or error for `null`); the total is rounded to cents; the count never needs products.
 - **TODO:** student gives a one-line reason for A; cart UI (three states: loading, success, error; Retry button + reload hint); `localStorage` persistence.
+
+## 2026-12-24 — Review answer: why selectors, not stored totals
+
+- **Justification for A (student's words):** "It stores nothing in state because the price can change in products; if the price changes, it must be recalculated." This closes the "justification owed" for A.
+- **Correction by the assistant:** while products are loading, `selectCartTotal` returns `null` (not a number); the UI shows loading for `null`. The student understood the recalculation idea but described the result of loading incorrectly.
