@@ -15,14 +15,17 @@ import { ThemeToggle } from './components/ThemeToggle';
 function RootLayout() {
   return (
     <>
-      <header>
-        <h1>Mini-shop</h1>
-        <ThemeToggle />
-        <nav aria-label="Main">
-          <Link to="/">Products</Link> <Link to="/cart">Cart</Link>
-        </nav>
+      <header className="site-header">
+        <div className="site-header__inner container">
+          <h1 className="site-title">Mini-shop</h1>
+          <nav aria-label="Main" className="site-nav">
+            <Link to="/">Products</Link>
+            <Link to="/cart">Cart</Link>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
-      <main>
+      <main className="container page">
         <Outlet />
       </main>
       <CartFlyout />

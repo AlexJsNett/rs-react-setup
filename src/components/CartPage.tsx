@@ -14,10 +14,11 @@ export function CartPage() {
     <section aria-label="Cart page">
       <h2>Cart</h2>
       {status === 'error' && (
-        <div>
+        <div className="notice">
           <p role="alert">{error ?? 'Could not load prices.'}</p>
           <button
             type="button"
+            className="btn-primary"
             onClick={() => {
               void retry();
             }}
@@ -28,15 +29,15 @@ export function CartPage() {
         </div>
       )}
       {productIds.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <p className="notice">Your cart is empty.</p>
       ) : (
-        <ul>
+        <ul className="cart-list">
           {productIds.map((productId) => (
             <CartRow key={productId} productId={productId} />
           ))}
         </ul>
       )}
-      <p>Total: {formatPriceLabel(total, status === 'error')}</p>
+      <p className="cart-total">Total: {formatPriceLabel(total, status === 'error')}</p>
     </section>
   );
 }

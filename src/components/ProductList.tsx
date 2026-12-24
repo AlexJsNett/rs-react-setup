@@ -6,10 +6,11 @@ export function ProductList() {
 
   if (status === 'error') {
     return (
-      <section aria-label="Products">
+      <section aria-label="Products" className="notice">
         <p role="alert">{error ?? 'Could not load products.'}</p>
         <button
           type="button"
+          className="btn-primary"
           onClick={() => {
             void retry();
           }}
@@ -22,11 +23,11 @@ export function ProductList() {
   }
 
   if (status !== 'success') {
-    return <output>Loading products…</output>;
+    return <output className="notice">Loading products…</output>;
   }
 
   return (
-    <section aria-label="Products">
+    <section aria-label="Products" className="product-grid">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

@@ -161,3 +161,8 @@
 ## 2026-12-24 — Note: Feature 6 rationale
 
 - **Note:** student asked the assistant to write the "why theme is in Context and the cart is in the store" text. Declined — this text is the student's own graded justification. The assistant gave sentence starters built from the student's own earlier answers; the text is still to be written by the student.
+
+## 2026-12-24 — Styling v1 (student's design.md)
+
+- **Did:** CSS and class names only, no behavior change: dark frosted header and cart flyout, warm neutrals, orange actions, responsive product grid and cart rows (mobile, tablet, desktop), light and dark themes. The design source is the `design.md` the student pasted. `CartRow` controls split into a small subcomponent to stay under the lint line limit.
+- **TODO:** student reviews the look; next the student asked for a redesign like an online electronics shop (allo.ua style).

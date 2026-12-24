@@ -11,9 +11,11 @@ export function CartFlyout() {
 
   return (
     <aside className="cart-flyout" aria-label="Cart summary" aria-live="polite">
-      <p>Items: {count}</p>
-      <p>Total: {formatPriceLabel(total, status === 'error')}</p>
-      <Link to="/cart">View cart</Link>
+      <div className="cart-flyout__inner container">
+        <p>Items: {count}</p>
+        <p>Total: {formatPriceLabel(total, status === 'error')}</p>
+        <Link to="/cart">View cart</Link>
+      </div>
     </aside>
   );
 }
