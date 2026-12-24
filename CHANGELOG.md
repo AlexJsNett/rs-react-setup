@@ -157,3 +157,7 @@
 - **Decision & justification:** student chose **A**. Declined by student — chose A but gave no reason. Justification still owed. Known consequence, told to the student: the live link in the Task 1 pull request will show this Mini-shop after the deploy.
 - **Did:** `.github/workflows/deploy.yml` (same as Task 1, triggers on `state-management` and `state-management_*`); build uses `pnpm build`.
 - **TODO:** push, check the Actions run and the live URL; student's Feature 6 text; PR.
+
+## 2026-12-24 — Note: Feature 6 rationale
+
+- **Note:** student asked the assistant to write the "why theme is in Context and the cart is in the store" text. Declined — this text is the student's own graded justification. The assistant gave sentence starters built from the student's own earlier answers; the text is still to be written by the student.
