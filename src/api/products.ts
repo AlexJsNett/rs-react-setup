@@ -27,7 +27,7 @@ export async function fetchProducts(signal?: AbortSignal): Promise<Product[]> {
     throw new Error(`Request failed (${response.status})`);
   }
   const data: unknown = await response.json();
-  if (!Array.isArray(data) || !data.every(isProduct)) {
+  if (!Array.isArray(data) || !data.every((item) => isProduct(item))) {
     throw new Error('Unexpected products response');
   }
   return data;

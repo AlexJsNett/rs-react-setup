@@ -34,6 +34,12 @@ describe('cart store', () => {
     useCartStore.getState().removeItem(1);
     expect(useCartStore.getState().items).toEqual([{ productId: 2, quantity: 1 }]);
   });
+});
+
+describe('cart store quantity', () => {
+  beforeEach(() => {
+    useCartStore.setState({ items: [] });
+  });
 
   it('sets the quantity of a product in the cart', () => {
     useCartStore.getState().addItem(1);
