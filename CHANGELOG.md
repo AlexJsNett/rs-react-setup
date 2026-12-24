@@ -57,3 +57,10 @@
 - **Options considered:** a) Retry button only, b) text "reload the page" only, c) Retry button plus a hint to reload if it keeps failing. Criteria: what stays on screen, risk of endless clicking, cart survives a reload only after `localStorage` persistence exists, code size.
 - **Decision & justification:** student chose **c** ("this option", read by the assistant as c). Reason from the student's earlier words: "a Retry button, but maybe the user should reload the page, there could be some failure."
 - **TODO:** cart UI shows three states for prices and totals (loading, success, error); persistence in `localStorage` must exist before the reload hint is safe; student still has to pick how totals are computed (A selector, B in component, C stored in state).
+
+## 2026-12-24 — How the cart total is computed
+
+- **Options considered:** A) pure selector function, B) calculation inside the cart component, C) `total` and `count` stored in state. Criteria: one source of truth, product not found yet, testing without UI, the total is needed in two places (cart page and flyout). The assistant walked through B and C step by step as facts (C needs prices inside `addItem` and a recalculation when products arrive).
+- **Decision & justification:** student chose **A** (answered "the third option is the best"). Declined by student — chose A but gave no reason. Justification still owed.
+- **Did:** `src/store/selectors.ts` — `selectCartCount(state)` and `selectCartTotal(state)` + tests. Assumptions by the assistant, to confirm: the total is `null` when any cart item has no product yet (the UI shows loading or error for `null`); the total is rounded to cents; the count never needs products.
+- **TODO:** student gives a one-line reason for A; cart UI (three states: loading, success, error; Retry button + reload hint); `localStorage` persistence.
