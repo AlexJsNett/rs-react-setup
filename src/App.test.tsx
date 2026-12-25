@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react';
+import * as api from './api/products';
 import { App } from './App';
+import { sampleProducts } from './test-utils';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('renders the heading and the product list', async () => {
+    vi.spyOn(api, 'fetchProducts').mockResolvedValue(sampleProducts);
     render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('article', { name: 'Backpack' })).toBeInTheDocument();
   });
 });
